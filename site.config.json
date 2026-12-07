@@ -1,0 +1,164 @@
+{
+  "site": {
+    "url": "https://bhaskar.melkani.in",
+    "name": "Bhaskar Melkani",
+    "model": "BM-16",
+    "language": "en",
+    "headline": "Leading Applied AI & Developer Experience at Glovo",
+    "jobTitle": "Senior Engineering Manager, Applied AI",
+    "company": "Glovo",
+    "description": "Bhaskar Melkani leads Applied AI and Developer Experience at Glovo in Barcelona. This site is a 16-step sequencer: one step for each year of his career, 2011 to 2026.",
+    "xHandle": "@bhaskarmelkani",
+    "bpm": 122
+  },
+
+  "lede": "I lead Applied AI and Developer Experience at Glovo, focusing on how engineers use AI to build, ship, and run software. My career fits a drum machine exactly: 16 steps, 16 years. Press play.",
+
+  "readFirst": [
+    "What draws me to Developer Experience is a broader curiosity about how AI reshapes the human side of engineering: how work changes, how skills evolve, and how teams adapt. Speed and adoption metrics only tell part of that story.",
+    "As agents take on more execution, engineers can easily get sidelined or stuck supervising tools. I focus on evolving both the systems and the habits around them: better context for agents, less recurring drudgery, and a way of working where engineers grow and stay in charge of the decisions that matter."
+  ],
+
+  "eras": [
+    { "name": "India", "years": "2011–16" },
+    { "name": "Berlin", "years": "2017–19" },
+    { "name": "Barcelona", "years": "2020–26" }
+  ],
+
+  "steps": [
+    { "year": 2011, "company": "Belzabar", "city": "Delhi", "era": 0, "chord": "Am", "event": "Summer intern. Firefox add-ons for Gmail." },
+    { "year": 2012, "company": "Belzabar", "city": "Delhi", "era": 0, "chord": "Am", "event": "Graduated from NIT Hamirpur. First full-time job." },
+    { "year": 2013, "company": "Zomato", "city": "Gurgaon", "era": 0, "chord": "F", "event": "Joined in December, before it delivered food." },
+    { "year": 2014, "company": "OYO", "city": "Gurgaon", "era": 0, "chord": "C", "event": "Fourth engineer. First website in week one." },
+    { "year": 2015, "company": "OYO", "city": "Gurgaon", "era": 0, "chord": "C", "event": "Engineering grows from 4 toward 100." },
+    { "year": 2016, "company": "PayMonk", "city": "Gurgaon", "era": 0, "chord": "G", "event": "Co-founded a digital payments startup." },
+    { "year": 2017, "company": "Zalando", "city": "Berlin", "era": 1, "chord": "Dm", "event": "Moved to Berlin. Software engineer." },
+    { "year": 2018, "company": "Zalando", "city": "Berlin", "era": 1, "chord": "Dm", "event": "Merchant APIs and workflow automation." },
+    { "year": 2019, "company": "Zalando", "city": "Berlin", "era": 1, "chord": "Dm", "event": "Open-source API tooling." },
+    { "year": 2020, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Moved to Barcelona. Senior software engineer." },
+    { "year": 2021, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Became an engineering manager." },
+    { "year": 2022, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Order tracking, notifications, and reviews." },
+    { "year": 2023, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Engineering manager. Incident commander." },
+    { "year": 2024, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Started Stanford LEAD." },
+    { "year": 2025, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Finished Stanford LEAD. Senior engineering manager." },
+    { "year": 2026, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Senior engineering manager, Applied AI." }
+  ],
+
+  "voices": [
+    {
+      "id": "role", "name": "ROLE", "sound": "clap", "steps": "01–04, 06, 07, 10, 11, 15, 16",
+      "pattern": [1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1],
+      "text": "A year I started a new role. Each one lands as a clap and a chord stab, and each new employer changes the chord."
+    },
+    {
+      "id": "build", "name": "BUILD", "sound": "hats", "steps": "01–11",
+      "pattern": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+      "text": "Web platforms, APIs, and services: OYO's first website in Ruby on Rails, Zalando's merchant APIs and workflow platform, and Glovo's push and email notification platform."
+    },
+    {
+      "id": "found", "name": "FOUND", "sound": "rim", "steps": "06–07",
+      "pattern": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "text": "Co-founding PayMonk: UX design, the web platform, and the business plan that secured our first funding round."
+    },
+    {
+      "id": "lead", "name": "LEAD", "sound": "pads", "steps": "11–16",
+      "pattern": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+      "text": "Engineering management since 2021: hiring, coaching people into their first management roles, on-call, and incident command. One team, then two teams through Engineering Managers."
+    },
+    {
+      "id": "ai", "name": "AI", "sound": "arp", "steps": "06–07, 16",
+      "pattern": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "text": "Early AI projects in 2016: social sentiment analysis and a chatbot backend. Now Applied AI for engineering: tooling and agent context, maintenance and support agents, usage and cost, and community upskilling."
+    }
+  ],
+
+  "career": [
+    {
+      "steps": "10–16", "company": "Glovo", "place": "Barcelona", "years": "Aug 2020 – now",
+      "roles": [
+        {
+          "title": "Senior Engineering Manager, Applied AI", "years": "Sep 2026 – now",
+          "text": "I lead Developer Experience and established Glovo's Applied AI team with a simple brief: make AI useful for engineers without sidelining them or trading away their focus.",
+          "points": [
+            "AI tooling and agent context: a model gateway, model catalog, and coding tools, configured with strong defaults and clear context.",
+            "Maintenance and support agents that handle recurring toil, such as removing dead code and cleaning up unused resources.",
+            "AI usage and spend, and an internal report on how AI shifts engineering productivity, delivery, and quality.",
+            "Co-founded the AI Engineering Guild, write a weekly internal newsletter, and run training sessions for AI champions."
+          ]
+        },
+        {
+          "title": "Senior Engineering Manager, Post-Order Experience", "years": "Sep 2025 – Sep 2026",
+          "text": "Led two engineering teams through Engineering Managers: one focused on order tracking, notifications, addresses, and reviews, and a second team I created from scratch to unify the Help Center, support chat, refunds, and phone masking. From January 2026, also led Glovo's engineering AI initiatives."
+        },
+        {
+          "title": "Engineering Manager", "years": "Jul 2021 – Sep 2025",
+          "text": "Led the team responsible for order tracking, push and email notifications, ratings and reviews, delivery addresses, and customer profiles. Launched Glovo Island for live order tracking on iOS. Served as incident commander for customer-facing systems, and led engineering initiatives for Glovo's Abilities ERG."
+        },
+        {
+          "title": "Senior Software Engineer", "years": "Aug 2020 – Jul 2021",
+          "text": "Built post-order features: cancel an order, request a refund, change an address, and track an order in real time. Developed the platform that sends push and email notifications to customers, partners, and couriers."
+        }
+      ]
+    },
+    {
+      "steps": "07–09", "company": "Zalando", "place": "Berlin", "years": "Feb 2017 – Jul 2020",
+      "roles": [
+        { "title": "Software Engineer", "text": "Built a BPMN workflow platform that automated product onboarding, merchant onboarding, and employee access requests. Built on-demand APIs for merchants to update stock and pricing. Contributed to Zally, Zalando's open-source API linter, and initiated an open-source API documentation platform." }
+      ]
+    },
+    {
+      "steps": "06", "company": "PayMonk", "place": "Gurgaon", "years": "Apr 2016 – Mar 2017",
+      "roles": [
+        { "title": "Co-Founder", "text": "Co-founded a digital payments startup. Designed the desktop and mobile payment experience, led development of the web platform, and authored the business plan that secured our first funding round." },
+        { "title": "Freelance Consultant, mybliss", "years": "Sep 2016 – Jan 2017", "text": "Early AI and data projects on the side: a real-time social sentiment analysis platform, and the backend for a well-being chatbot." }
+      ]
+    },
+    {
+      "steps": "04–05", "company": "OYO", "place": "Gurgaon", "years": "Sep 2014 – Apr 2016",
+      "roles": [
+        { "title": "Product Engineer", "text": "Joined as the fourth engineer, when 18 hotels in Gurgaon were managed through a call center and spreadsheets. Built and launched OYO's first website in my first week. Led engineering hiring and created the hiring process that helped scale the team from 4 to about 100 engineers. Migrated the stack from DigitalOcean to AWS." }
+      ]
+    },
+    {
+      "steps": "03", "company": "Zomato", "place": "Gurgaon", "years": "Dec 2013 – Sep 2014",
+      "roles": [
+        { "title": "Technocrat", "text": "Joined when Zomato was a restaurant discovery site, before it had a delivery business. Led a major overhaul of the website with a new front-end framework, built a self-service platform for restaurant owners, and laid the foundation for social sign-in." }
+      ]
+    },
+    {
+      "steps": "01–02", "company": "Belzabar", "place": "Delhi", "years": "2011, Jun 2012 – Dec 2013",
+      "roles": [
+        { "title": "Intern, then Computer Scientist", "text": "Built web and cross-platform apps for enterprise clients, including iPad apps for sales and pricing teams. As a summer intern in 2011, built Firefox add-ons for Gmail and Yahoo Mail." }
+      ]
+    }
+  ],
+
+  "specs": [
+    ["Type", "Senior Engineering Manager, Applied AI"],
+    ["Steps", "16, one per year, 2011 to 2026"],
+    ["Voices", "Build, Found, Lead, AI"],
+    ["Tempo", "122 BPM"],
+    ["Made in", "India"],
+    ["Installed in", "Barcelona"],
+    ["Education", "Stanford LEAD, Stanford Graduate School of Business. B.Tech Computer Science, NIT Hamirpur."],
+    ["Has run on", "JavaScript, Node.js, PHP, Ruby on Rails, PostgreSQL, AWS"],
+    ["Sound engine", "Web Audio, synthesized in your browser"]
+  ],
+
+  "writingNote": "I write in plain language about giving agents better context and how engineering work evolves as tools get faster. More of it is on LinkedIn and X.",
+
+  "writingLinks": [
+    { "label": "Posts on LinkedIn", "url": "https://www.linkedin.com/in/bhaskarmelkani/recent-activity/all/" },
+    { "label": "Posts on X", "url": "https://x.com/bhaskarmelkani" }
+  ],
+
+  "tapesNote": "Mixes and tracks. Starting one stops the sequencer.",
+  "tapes": [],
+
+  "outputs": [
+    { "label": "LinkedIn", "handle": "in/bhaskarmelkani", "url": "https://www.linkedin.com/in/bhaskarmelkani/" },
+    { "label": "GitHub", "handle": "bhaskarmelkani", "url": "https://github.com/bhaskarmelkani" },
+    { "label": "X", "handle": "@bhaskarmelkani", "url": "https://x.com/bhaskarmelkani" },
+    { "label": "RSS", "handle": "feed.xml", "url": "feed.xml" }
+  ]
+}

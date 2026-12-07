@@ -1,0 +1,113 @@
+# bhaskar.melkani.in
+
+Bhaskar Melkani's personal site: the BM-16 career sequencer and its owner's manual.
+
+The home page is a 16-step drum machine. Each step is one year of the career, 2011 to 2026. All sound is synthesized in the browser with the Web Audio API.
+
+No dependencies. You need Node 18 or newer.
+
+## Build and preview
+
+```sh
+node build.mjs     # writes the site to dist/
+npm run dev        # builds, then serves dist/ at http://localhost:4321
+```
+
+You can also open `dist/index.html` straight from disk.
+
+The fonts are served from the site itself. To load them from Google Fonts instead, build with `FONTS=google node build.mjs`.
+
+## Change the content
+
+Everything on the home page comes from `site.config.json`.
+
+| Key | What it controls |
+| --- | --- |
+| `site` | Name, headline, description, URL, tempo |
+| `lede`, `readFirst` | The intro under the name, and the "Read this first" text |
+| `steps` | The 16 pads: year, company, city, the line on the display, the chord, and the era (pad color) |
+| `voices` | The rows under the pads: which years light up, and which sound plays (`clap`, `hats`, `rim`, `pads`, `arp`) |
+| `career` | The career chapter |
+| `specs` | The specifications table |
+| `outputs` | The links at the bottom |
+| `tapes` | Music in the "Line in" chapter (see below) |
+
+Chords available for a step: `Am`, `Am7`, `C`, `Dm`, `Em`, `F`, `G`. Add more in `src/bm16.js` (`CHORDS`).
+
+To add a skill, add a voice: give it an `id`, a `name`, a `sound`, a `pattern` of sixteen 0s and 1s, and a line of `text`. The build fails with a clear message if a pattern is not 16 steps long.
+
+## Write a patch note (blog post)
+
+Add a Markdown file to `content/posts/`, named `YYYY-MM-DD-some-slug.md`:
+
+```md
+---
+title: "The title"
+date: 2026-12-20
+summary: One line for link previews and the feed.
+---
+
+The post, in Markdown.
+```
+
+Run the build. The post gets the next `PN-` number, a page at `/posts/some-slug.html`, and an entry in `feed.xml` and `sitemap.xml`. Add `draft: true` to keep a post out of the build.
+
+Supported Markdown: headings, paragraphs, lists, links, images, bold, italic, quotes, inline code and code blocks.
+
+## Add music
+
+Put audio files in `static/audio/` (MP3 works everywhere), then list them in `site.config.json`:
+
+```json
+"tapes": [
+  { "title": "Melodic house mix, December 2026", "src": "audio/mix-2026-12.mp3" },
+  { "title": "Summer playlist on Spotify", "url": "https://open.spotify.com/playlist/..." }
+]
+```
+
+An entry with `src` gets a player on the page. An entry with `url` becomes a link. The "Line in" chapter only appears when `tapes` is not empty. Starting a tape stops the sequencer, and the other way round.
+
+## Deploy
+
+### GitHub Pages (workflow included)
+
+1. Create a GitHub repository and push this folder to the `main` branch.
+2. In the repository: Settings, Pages, set Source to "GitHub Actions".
+3. Every push to `main` now builds and deploys the site (`.github/workflows/deploy.yml`).
+4. In Settings, Pages, set the custom domain to `bhaskar.melkani.in`. The `CNAME` file is already in `static/`.
+5. At the DNS provider for `melkani.in`, add one record: type `CNAME`, name `bhaskar`, value `bhaskarmelkani.github.io`.
+6. When the certificate is ready, tick "Enforce HTTPS".
+
+### Any other static host
+
+Cloudflare Pages, Netlify and Vercel all work: build command `node build.mjs`, output directory `dist`. Or upload the contents of `dist/` to any web server.
+
+## Regenerate the link preview image
+
+`static/og.png` is a screenshot of `scripts/og.html`. After you edit that file:
+
+```sh
+google-chrome --headless --hide-scrollbars --screenshot=static/og.png --window-size=1200,630 "file://$PWD/scripts/og.html"
+```
+
+## Layout
+
+```
+site.config.json        all home page content
+content/posts/          patch notes, in Markdown
+src/styles.css          styles
+src/bm16.js             the sequencer and the sound
+build.mjs               the build script
+serve.mjs               local preview server
+static/                 copied to the site as is: fonts, icons, og.png, CNAME, audio/
+scripts/og.html         source for the link preview image
+dist/                   the built site (generated)
+```
+
+## In 2027
+
+The pattern has 16 steps and the career has 16 years, for now. In 2027 it needs a 17th step: the plan is a second bar.
+
+## Credits
+
+Fonts: Barlow, Michroma and VT323, under the SIL Open Font License (see `static/fonts/LICENSE.txt`), served from this site.

@@ -1,0 +1,14 @@
+{
+  "name": "bhaskar.melkani.in",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bhaskar Melkani's personal site: the BM-16 career sequencer and its owner's manual.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && node serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
