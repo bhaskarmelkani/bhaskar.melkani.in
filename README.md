@@ -2,7 +2,7 @@
 
 Bhaskar Melkani's personal site: the BM-16 career sequencer and its owner's manual.
 
-The home page is a 16-step drum machine. Each step is one year of the career, 2011 to 2026. All sound is synthesized in the browser with the Web Audio API.
+The home page is a 16-step drum machine. Each step plays one four-beat bar, from 2011 to 2026. All sound is synthesized in the browser with the Web Audio API.
 
 No dependencies. You need Node 18 or newer.
 
@@ -17,6 +17,12 @@ You can also open `dist/index.html` straight from disk.
 
 The fonts are served from the site itself. To load them from Google Fonts instead, build with `FONTS=google node build.mjs`.
 
+## Play the BM-16
+
+Play runs once through the whole track. Tap a year to preview it, or tap during playback to jump on the next beat. Loop holds the selected year and varies it over four passes. Turn Loop off to continue through the timeline. Sound switches the audio on and off while the display keeps time.
+
+Run `node --test` to check the score and playback logic.
+
 ## Change the content
 
 Everything on the home page comes from `site.config.json`.
@@ -26,14 +32,14 @@ Everything on the home page comes from `site.config.json`.
 | `site` | Name, headline, description, URL, tempo |
 | `lede`, `instrumentIntro` | The two intro lines under the name |
 | `aboutTitle`, `readFirst` | The About section: its heading and paragraphs |
-| `steps` | The 16 pads: year, company, city, the line on the display, the chord, and the era (pad color) |
+| `steps` | The 16 pads: year, company, city, the line on the display, the chord, and the era (pad color and rhythm) |
 | `voices` | The rows under the pads: which years light up, and which sound plays (`clap`, `hats`, `rim`, `pads`, `arp`) |
 | `career` | The career chapter. Give a role a `fromYear` and the pads for those years link to it |
 | `specs` | The specifications table |
 | `outputs` | The links at the bottom |
 | `tapes` | Music in the "Line in" chapter (see below) |
 
-Chords available for a step: `Am`, `Am7`, `C`, `Dm`, `Em`, `F`, `G`. Add more in `src/bm16.js` (`CHORDS`).
+Edit the chords, melodies and rhythms in `src/score.mjs`. The build turns each year into 16 sixteenth notes. Each event can carry a voice ID so the mixer and the audio follow the same pattern.
 
 To add a skill, add a voice: give it an `id`, a `name`, a `sound`, a `pattern` of sixteen 0s and 1s, and a line of `text`. The build fails with a clear message if a pattern is not 16 steps long.
 
@@ -97,7 +103,8 @@ google-chrome --headless --hide-scrollbars --screenshot=static/og.png --window-s
 site.config.json        all home page content
 content/posts/          patch notes, in Markdown
 src/styles.css          styles
-src/bm16.js             the sequencer and the sound
+src/score.mjs           the arrangement for each year
+src/bm16.js             playback, looping, display and sound
 build.mjs               the build script
 serve.mjs               local preview server
 static/                 copied to the site as is: fonts, icons, og.png, CNAME, audio/
@@ -107,7 +114,7 @@ dist/                   the built site (generated)
 
 ## In 2027
 
-The pattern has 16 steps and the career has 16 years, for now. In 2027 it needs a 17th step: the plan is a second bar.
+The pattern has 16 steps and the career has 16 years, for now. In 2027 it needs a 17th step: the plan is a second bank of pads.
 
 ## Credits
 

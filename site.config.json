@@ -14,7 +14,7 @@
 
   "lede": "I lead Applied AI and Developer Experience at Glovo. I study how AI changes the way engineers work and learn.",
 
-  "instrumentIntro": "I turned 16 years of my career into a drum loop. Each beat is a year.",
+  "instrumentIntro": "I turned 16 years of my career into a track. Each year gets four beats.",
 
   "aboutTitle": "The last room",
   "readFirst": [
@@ -40,11 +40,11 @@
     { "year": 2018, "company": "Zalando", "city": "Berlin", "era": 1, "chord": "Dm", "event": "Merchant APIs and workflow automation." },
     { "year": 2019, "company": "Zalando", "city": "Berlin", "era": 1, "chord": "Dm", "event": "Open-source API tooling." },
     { "year": 2020, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Moved to Barcelona. Senior software engineer." },
-    { "year": 2021, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Became an engineering manager." },
-    { "year": 2022, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Order tracking, notifications, and reviews." },
-    { "year": 2023, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Engineering manager. Incident commander." },
-    { "year": 2024, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Started Stanford LEAD." },
-    { "year": 2025, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Finished Stanford LEAD. Senior engineering manager." },
+    { "year": 2021, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Fmaj7", "event": "Became an engineering manager." },
+    { "year": 2022, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Cmaj7", "event": "Order tracking, notifications, and reviews." },
+    { "year": 2023, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "G6", "event": "Engineering manager. Incident commander." },
+    { "year": 2024, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Dm9", "event": "Started Stanford LEAD." },
+    { "year": 2025, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Em7", "event": "Finished Stanford LEAD. Senior engineering manager." },
     { "year": 2026, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Started Glovo’s Applied AI team." }
   ],
 
@@ -52,7 +52,7 @@
     {
       "id": "role", "name": "ROLE", "sound": "clap", "steps": "01–04, 06, 07, 10, 11, 15, 16",
       "pattern": [1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1],
-      "text": "A year I started a new role. Each new employer changes the chord."
+      "text": "A year I started a new role. A chord stab marks the change, followed by a clap on the backbeat."
     },
     {
       "id": "build", "name": "BUILD", "sound": "hats", "steps": "01–11",

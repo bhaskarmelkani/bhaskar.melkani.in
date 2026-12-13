@@ -4,6 +4,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { scoreYear } from './src/score.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -163,7 +164,7 @@ function deviceHtml() {
 <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
 <div class="dev-head"><div class="brand"><span class="wordmark">MELKANI</span><span class="tag">Career sequencer</span></div><span class="model">${esc(site.model)}</span></div>
 <div class="lcd">
-<div class="lcd-top"><span id="lcd-step">Step ${pad2(last + 1)}/${cfg.steps.length}</span><span>${site.bpm} BPM</span></div>
+<div class="lcd-top"><span id="lcd-step">Step ${pad2(last + 1)}/${cfg.steps.length}</span><span class="roll" aria-hidden="true">${'<i></i>'.repeat(16)}</span><span>${site.bpm} BPM</span></div>
 <div class="lcd-main" id="lcd-main">${now.year} ${esc(now.company)}</div>
 <div class="lcd-sub">
 <span id="lcd-sub">${esc(now.city)}. ${esc(now.event)}</span>
@@ -172,8 +173,10 @@ function deviceHtml() {
 </div>
 <div class="transport">
 <button type="button" class="key play" id="play" aria-pressed="false" aria-label="Play the sequence, with sound"><svg class="ico-play" aria-hidden="true" width="16" height="16"><path d="M3 1l12 7-12 7z"/></svg><svg class="ico-stop" aria-hidden="true" width="16" height="16"><path d="M2 2h12v12H2z"/></svg><span id="play-text">Play</span></button>
-<span class="run-led" aria-hidden="true"></span>
-<button type="button" class="sound" id="sound" aria-label="Sound" aria-pressed="true">
+<button type="button" class="sound loop" id="loop" aria-pressed="false" aria-label="Loop selected year" title="Loop selected year">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H5m3 3-3-3 3-3M11 11l1.5-1v4"/></svg>
+<span>Loop</span></button>
+<button type="button" class="sound" id="sound" aria-label="Sound" title="Toggle sound" aria-pressed="true">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg>
 <span id="sound-state">Sound on</span></button>
 <a id="story" class="story" href="#${storyId(now)}">My role at ${esc(now.company)}</a>
@@ -216,7 +219,7 @@ function homeHtml(posts) {
 
   const chSequence = `<section class="chapter" id="sequence">
 ${chapterHead(++n, 'The sequence', 'Career')}
-<p class="ch-intro">Each pad shows where I worked at the end of that year. Every new company gets its own chord.</p>
+<p class="ch-intro">Each year gets four beats. Tap a year to hear it on its own. During playback, tap a year to jump on the next beat. Try Loop to hear the same year change over four passes.</p>
 <div class="rows">
 ${career}
 </div>
@@ -225,7 +228,7 @@ ${career}
 
   const chVoices = `<section class="chapter" id="voices">
 ${chapterHead(++n, 'Voices', 'Skills')}
-<p class="ch-intro">Each voice lights up in the years it was in play.</p>
+<p class="ch-intro">Each row shows when a skill came into play. Mute a row to hear what it adds. Listen for the AI melody in 2016, 2017 and 2026.</p>
 <div class="rows">
 ${voiceRows}
 </div>
@@ -274,8 +277,8 @@ ${outputs}
   };
   const data = {
     bpm: site.bpm,
-    steps: cfg.steps.map((s) => ({ year: s.year, company: s.company, city: s.city, event: s.event, chord: s.chord, story: storyId(s) })),
-    voices: cfg.voices.map((v) => ({ id: v.id, sound: v.sound, pattern: v.pattern }))
+    steps: cfg.steps.map((s, i) => ({ year: s.year, company: s.company, city: s.city, event: s.event, chord: s.chord, era: s.era, story: storyId(s), ticks: scoreYear(s, i, cfg.voices) })),
+    voices: cfg.voices.map(v => v.id)
   };
   const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
@@ -290,7 +293,7 @@ ${outputs}
 <div class="cover-bar caps"><span class="identity"><img src="favicon.svg" width="26" height="26" alt=""><span>BM-16 <span class="edition"> / Owner’s manual</span></span></span><nav aria-label="Sections"><a href="#patch-notes">Writing</a><a href="#sequence">Career</a><a href="#voices">Skills</a><a href="#outputs">Links</a></nav></div>
 <div class="intro">
 <div><h1>${esc(site.name)}</h1><p class="lede">${esc(cfg.lede)}</p></div>
-<div class="guide"><p><span class="full-intro">${esc(cfg.instrumentIntro)}</span><span class="short-intro">${cfg.steps.length} years, ${cfg.steps.length} beats.</span></p><p>Press play or tap a year.</p></div>
+<div class="guide"><p><span class="full-intro">${esc(cfg.instrumentIntro)}</span><span class="short-intro">${cfg.steps.length} years, ${cfg.steps.length} bars.</span></p><p>Press play or tap a year.</p></div>
 </div>
 </header>
 

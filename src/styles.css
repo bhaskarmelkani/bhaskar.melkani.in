@@ -143,9 +143,6 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 .play .ico-stop { display: none; }
 .play[aria-pressed="true"] .ico-stop { display: block; }
 .play[aria-pressed="true"] .ico-play { display: none; }
-.run-led { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #7A2A1A; animation: invite 1.6s ease-in-out infinite; }
-.device.is-playing .run-led { background: #FF5A36; box-shadow: 0 0 10px rgba(255, 90, 54, 0.9); animation: none; }
-@keyframes invite { 50% { background: #FF5A36; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 .sound, .story {
   min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
@@ -154,7 +151,7 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 .sound { gap: 7px; padding: 0 12px; cursor: pointer; border-radius: 8px; border: 1px solid #101114;
   background: #34363b; box-shadow: inset 0 1px 0 #ffffff20, 0 2px 0 #101114; }
 .sound[aria-pressed=true] .silent, .sound[aria-pressed=false] .waves { display: none; }
-.sound[aria-pressed=false] { color: #ff977a; }
+#sound[aria-pressed=false] { color: #ff977a; }
 .sound:active { transform: translateY(1px); }
 .story { margin-left: auto; text-underline-offset: 4px; text-decoration-color: #aba797; }
 .story:hover, .sound:hover { color: white; }
@@ -172,7 +169,6 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
   .story { font-size: 14px; }
 }
 @media (max-width: 380px) {
-  .run-led { display: none; }
   .play { width: 84px; }
   .story { font-size: 13px; text-align: center; }
 }
@@ -476,7 +472,7 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
     gap: 10px 14px; padding-inline: 14px; margin-inline: -8px;
   }
   .dev-head { align-items: center; }
-  .tag, .run-led, .sound span { display: none; }
+  .tag, .sound span { display: none; }
   .wordmark { font-size: 15px; }
   .model { font-size: 18px; }
   .device .lcd { justify-content: center; padding: 6px 8px; }
@@ -495,7 +491,42 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 @media (pointer: coarse) {
   .device button, .story { touch-action: manipulation; }
 }
+/* The LCD plots the notes of one bar in four groups of four. */
+.lcd-top { align-items: center; gap: 6px; }
+.lcd-top > span:not(.roll) { white-space: nowrap; }
+.roll { flex: 1; max-width: 44%; display: flex; gap: 2px; height: .9em; align-items: center; }
+.roll i { flex: 1; background: currentColor; opacity: .38; min-height: 2px; }
+.roll i:nth-child(4n+1):not(:first-child) { margin-left: 4px; }
+.roll i.lit { opacity: 1; min-height: 100%; }
+.loop[aria-pressed=true] { background: #ffb945; color: var(--ink); }
+.pad.queued { outline: 2px dashed #fff; outline-offset: -5px; }
+.pad.queued .pad-led { background: #fff; }
+.is-playing .pad.is-lit::after {
+  content: ""; position: absolute; height: 3px; bottom: 3px; left: 6%;
+  border-radius: 2px; width: 88%; transform-origin: left;
+  background: currentColor; clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
+}
+.voice:not(.is-muted).hit .voice-name b { color: #ffb945; }
+.voice:not(.is-muted).hit .cell.cur { background: #ffb945; box-shadow: 0 0 7px #ffb94590; }
+@media (max-width: 559px), (min-width: 860px) and (max-width: 1010px),
+       (min-width: 560px) and (max-width: 979px) and (max-height: 500px) {
+  .transport { gap: 7px; }
+  .sound { width: 44px; flex: none; padding: 0; }
+  .sound span { display: none; }
+  .story { font-size: 14px; text-align: center; }
+  .play { width: 88px; font-size: 14px; gap: 5px; letter-spacing: .06em; }
+}
+@media (max-width: 385px), (max-width: 650px) and (max-height: 500px) {
+  .roll { gap: 1px; }
+  .roll i:nth-child(4n+1):not(:first-child) { margin-left: 2px; }
+  .transport { gap: 6px; }
+  .play { width: 78px; }
+  .story { font-size: 13px; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .roll i.lit { min-height: 2px; opacity: .38; }
+  .voice:not(.is-muted).hit .voice-name b { color: inherit; }
+  .voice:not(.is-muted).hit .cell.cur { background: #fff; box-shadow: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
