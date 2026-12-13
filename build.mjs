@@ -225,7 +225,7 @@ ${career}
 
   const chVoices = `<section class="chapter" id="voices">
 ${chapterHead(++n, 'Voices', 'Skills')}
-<p class="ch-intro">Each voice lights up on the years it was in play, and it has its own sound.</p>
+<p class="ch-intro">Each voice lights up in the years it was in play.</p>
 <div class="rows">
 ${voiceRows}
 </div>
@@ -297,13 +297,15 @@ ${outputs}
 ${deviceHtml()}
 
 <main class="manual" id="manual">
+<div class="col">
 <section class="chapter" id="about">
-<div class="ch-head"><h2>Where does the week go?</h2><span class="caps">About</span></div>
+<div class="ch-head"><h2>${esc(cfg.aboutTitle || 'About')}</h2><span class="caps">About</span></div>
 <div class="read-first">${cfg.readFirst.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 </section>
-${chNotes}
 ${chSequence}
+</div>
 <div class="col">
+${chNotes}
 ${chVoices}
 ${chTapes}
 ${chOutputs}

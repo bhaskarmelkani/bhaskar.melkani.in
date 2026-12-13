@@ -24,10 +24,11 @@ Everything on the home page comes from `site.config.json`.
 | Key | What it controls |
 | --- | --- |
 | `site` | Name, headline, description, URL, tempo |
-| `lede`, `readFirst` | The intro under the name, and the "Read this first" text |
+| `lede`, `instrumentIntro` | The two intro lines under the name |
+| `aboutTitle`, `readFirst` | The About section: its heading and paragraphs |
 | `steps` | The 16 pads: year, company, city, the line on the display, the chord, and the era (pad color) |
 | `voices` | The rows under the pads: which years light up, and which sound plays (`clap`, `hats`, `rim`, `pads`, `arp`) |
-| `career` | The career chapter |
+| `career` | The career chapter. Give a role a `fromYear` and the pads for those years link to it |
 | `specs` | The specifications table |
 | `outputs` | The links at the bottom |
 | `tapes` | Music in the "Line in" chapter (see below) |
@@ -50,7 +51,7 @@ summary: One line for link previews and the feed.
 The post, in Markdown.
 ```
 
-Run the build. The post gets the next `PN-` number, a page at `/posts/some-slug.html`, and an entry in `feed.xml` and `sitemap.xml`. Add `draft: true` to keep a post out of the build.
+Run the build. The post gets the next `PN-` number, a page at `/posts/some-slug.html`, and an entry in `feed.xml` and `sitemap.xml`. Add `draft: true` to keep a post out of the build. To read drafts locally, build with `PREVIEW_DRAFTS=1 node build.mjs`.
 
 Supported Markdown: headings, paragraphs, lists, links, images, bold, italic, quotes, inline code and code blocks.
 

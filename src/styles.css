@@ -242,7 +242,7 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 @media (min-width: 860px) {
   .device {
     margin: 0; padding: 26px 28px 24px; column-gap: 28px; row-gap: 16px;
-    grid-template-columns: minmax(0, 1fr) 372px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr auto;
     grid-template-areas: "head head" "lcd pads" "transport pads" "voices pads" "voices legend";
   }
@@ -251,15 +251,30 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
   .wordmark { font-size: 20px; } .model { font-size: 26px; }
   .voices { align-self: end; }
   .voice { min-height: 44px; }
+  /* The pad bank fills its half, so no gap opens above the legend. */
+  .pads { align-self: stretch; grid-auto-rows: 1fr; }
+  .pads .pad { aspect-ratio: auto; min-height: 64px; }
   .lcd-main { font-size: 52px; }
   .lcd-sub { font-size: 24px; min-height: 50px; }
 }
 
+@media (min-width: 860px) and (hover: hover) and (pointer: fine) {
+  .voice { min-height: 38px; }
+  .mute { height: 34px; }
+}
+
 /* ---------- Manual ---------- */
 .manual { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 48px; align-items: start; }
-.col { display: flex; flex-direction: column; gap: 44px; min-width: 0; max-width: 720px; }
+.col { display: flex; flex-direction: column; gap: 44px; min-width: 0; }
 @media (min-width: 980px) {
   .manual { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+}
+/* One column: writing comes before the career, whichever column holds it on desktop. */
+@media (max-width: 979px) {
+  .col { display: contents; }
+  .manual .chapter { max-width: 720px; }
+  #about { order: 1; } #patch-notes { order: 2; } #sequence { order: 3; }
+  #voices { order: 4; } #line-in { order: 5; } #outputs { order: 6; }
 }
 .chapter { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
 .ch-head { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; border-top: 2px solid var(--ink); }
