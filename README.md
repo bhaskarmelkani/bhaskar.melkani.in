@@ -19,7 +19,9 @@ The fonts are served from the site itself. To load them from Google Fonts instea
 
 ## Play the BM-16
 
-Play runs once through the whole track. Tap a year to preview it, or tap during playback to jump on the next beat. Loop holds the selected year and varies it over four passes. Turn Loop off to continue through the timeline. Sound switches the audio on and off while the display keeps time.
+Play starts in **Loop all**. The last two notes of 2026 lead back to 2011 without stopping the clock. Choose **Loop year** to repeat the selected year with four variations, or **Loop off** to finish after 2026.
+
+Tap a year during playback to jump on the next beat. When stopped, tapping a year previews one bar unless Loop year is selected. Sound switches the audio on and off while the display keeps time.
 
 Run `node --test` to check the score and playback logic.
 

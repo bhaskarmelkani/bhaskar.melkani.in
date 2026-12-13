@@ -61,7 +61,12 @@ export function scoreYear(step, index, voices) {
     add(t, 'bass', bass + (t === 7 || (t === 14 && index % 2) ? 12 : 0), t % 2 ? 0.58 : 1);
   }
   if (fill) [12, 14, 15].forEach((t, n) => add(t, 'snare', 0, 0.42 + n * 0.23));
-  if (ending) add(12, 'bass', bass);
+  if (ending) {
+    add(12, 'bass', bass);
+    // Descend from the high A through E and B to the opening A on beat one.
+    ticks[14].push({ kind: 'pluck', note: 76, level: 0.58, pickup: true });
+    ticks[15].push({ kind: 'pluck', note: 71, level: 0.46, pickup: true });
+  }
   const phrase = melody[year] || notes.map((note, n) => [n * 4, note + 12]);
   for (const [t, note] of phrase) {
     add(t, era === 1 ? 'dub' : 'pluck', note, t === 0 || t === 12 ? 1 : 0.8);

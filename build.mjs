@@ -173,9 +173,14 @@ function deviceHtml() {
 </div>
 <div class="transport">
 <button type="button" class="key play" id="play" aria-pressed="false" aria-label="Play the sequence, with sound"><svg class="ico-play" aria-hidden="true" width="16" height="16"><path d="M3 1l12 7-12 7z"/></svg><svg class="ico-stop" aria-hidden="true" width="16" height="16"><path d="M2 2h12v12H2z"/></svg><span id="play-text">Play</span></button>
-<button type="button" class="sound loop" id="loop" aria-pressed="false" aria-label="Loop selected year" title="Loop selected year">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H5m3 3-3-3 3-3M11 11l1.5-1v4"/></svg>
-<span>Loop</span></button>
+<label class="sound loop" data-mode="all">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H5m3 3-3-3 3-3"/><path class="one" d="M11 11l1.5-1v4"/><path class="off" d="M3 2l18 20"/></svg>
+<span id="loop-text" aria-hidden="true">Loop all</span>
+<select id="loop" aria-label="Loop mode" autocomplete="off">
+<option value="all" selected>Loop all</option>
+<option value="year">Loop year</option>
+<option value="off">Loop off</option>
+</select></label>
 <button type="button" class="sound" id="sound" aria-label="Sound" title="Toggle sound" aria-pressed="true">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg>
 <span id="sound-state">Sound on</span></button>
@@ -219,7 +224,7 @@ function homeHtml(posts) {
 
   const chSequence = `<section class="chapter" id="sequence">
 ${chapterHead(++n, 'The sequence', 'Career')}
-<p class="ch-intro">Each year gets four beats. Tap a year to hear it on its own. During playback, tap a year to jump on the next beat. Try Loop to hear the same year change over four passes.</p>
+<p class="ch-intro">Play loops all 16 years, four beats each. Tap a year to preview it, or jump on the next beat during playback. Choose Loop year to hear four variations of one year, or Loop off to stop after 2026.</p>
 <div class="rows">
 ${career}
 </div>

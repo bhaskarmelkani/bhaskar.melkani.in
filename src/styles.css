@@ -498,7 +498,17 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 .roll i { flex: 1; background: currentColor; opacity: .38; min-height: 2px; }
 .roll i:nth-child(4n+1):not(:first-child) { margin-left: 4px; }
 .roll i.lit { opacity: 1; min-height: 100%; }
-.loop[aria-pressed=true] { background: #ffb945; color: var(--ink); }
+/* Keep the native picker, including its keyboard and touch behavior. */
+.loop { position: relative; flex: none; padding: 0 8px; gap: 5px; }
+.loop:not([data-mode="off"]) { background: #ffb945; color: var(--ink); }
+.loop:not([data-mode="year"]) .one, .loop:not([data-mode="off"]) .off { display: none; }
+.loop span { white-space: nowrap; }
+.loop select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.loop:focus-within { outline: 3px solid #8ccaff; outline-offset: 3px; }
+@media (min-width: 1011px) {
+  .play { width: 112px; }
+  .transport { gap: 9px; }
+}
 .pad.queued { outline: 2px dashed #fff; outline-offset: -5px; }
 .pad.queued .pad-led { background: #fff; }
 .is-playing .pad.is-lit::after {

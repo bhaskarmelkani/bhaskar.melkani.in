@@ -24,12 +24,18 @@
 
   let current = steps.length - 1;
   let queued = null;
-  let looping = false;
   let audible = true;
   let context;
   let synth;
   let run;
   const now = () => performance.now() / 1000;
+
+  // The pickup belongs to the full loop, never a preview or a queued jump.
+  function notesAt(step, n) {
+    const notes = step.ticks[n];
+    if (step !== steps[steps.length - 1] || (loop.value === 'all' && !run?.preview && queued === null)) return notes;
+    return notes.filter(note => !note.pickup);
+  }
 
   function select(i) {
     const step = steps[i];
@@ -47,7 +53,7 @@
     story.href = '#' + step.story;
     story.textContent = 'My role at ' + step.company;
     for (const [n, bar] of roll.entries()) {
-      const notes = step.ticks[n];
+      const notes = notesAt(step, n);
       const lead = notes.find(e => ['pluck', 'dub', 'arp'].includes(e.kind));
       bar.style.height = (lead ? 50 + (lead.note - 60) * 1.7 : notes.length ? 36 : 14) + '%';
     }
@@ -72,17 +78,17 @@
     play.setAttribute('aria-label', playing ? 'Stop the sequence' :
       'Play the sequence' + (audible ? ', with sound' : ', silently'));
     one('#play-text').textContent = playing ? 'Stop' : 'Play';
-    loop.setAttribute('aria-pressed', String(looping));
+    loop.parentElement.dataset.mode = loop.value;
+    one('#loop-text').textContent = loop.selectedOptions[0].textContent;
     sound.setAttribute('aria-pressed', String(audible));
     one('#sound-state').textContent = audible ? 'Sound on' : 'Sound off';
   }
 
   function light(i, n) {
-    if (i !== current) select(i);
-    if (queued === i && n === 0) {
-      queue(null);
-      announce();
-    }
+    const jumped = queued === i && n === 0;
+    if (jumped) queue(null);
+    if (i !== current || jumped) select(i);
+    if (jumped) announce();
     roll.forEach((bar, index) => bar.classList.toggle('lit', index === n));
     // Show which of the four beats is playing without flashing the entire pad.
     pads[i].style.setProperty('--progress', ((Math.floor(n / 4) + 1) * 25) + '%');
@@ -129,7 +135,6 @@
       synth = null;
     }
     queue(null);
-    looping = false;
     controls();
   }
 
@@ -145,14 +150,16 @@
         r.i = queued;
         r.n = 0;
       } else if (r.n === 16) {
-        if (!looping && (r.preview || r.i === steps.length - 1)) {
+        const next = nextBar(r.i, steps.length, loop.value, r.preview);
+        if (next === null) {
           // Keep polling until the actual boundary so the last beat can
           // still accept a jump or a loop while the audio is scheduled ahead.
           if (time >= when) stop(true);
           return;
         }
-        r.pass = looping ? (r.pass + 1) % 4 : 0;
-        if (!looping) r.i++;
+        // Continue on the same clock and audio bus so echoes cross the seam.
+        r.pass = loop.value === 'year' ? (r.pass + 1) % 4 : 0;
+        r.i = next;
         r.n = 0;
       }
       const i = r.i, n = r.n;
@@ -162,7 +169,7 @@
       // Schedule the downbeat even while mobile browsers are resuming audio.
       if (audible && synth && (context.state === 'running' || r.first)) {
         const at = context.currentTime + wait;
-        for (const event of loopNotes(step.ticks[n], r.pass, n)) {
+        for (const event of loopNotes(notesAt(step, n), r.pass, n)) {
           if (!rows.get(event.voice)?.muted) synth.play(event, at);
         }
       }
@@ -173,15 +180,14 @@
     }
   }
 
-  function start(i, { preview = false, repeat = false } = {}) {
+  function start(i, { preview = false } = {}) {
     stop();
     tapes.forEach(t => t.pause());
     enableAudio();
-    looping = repeat;
-    select(i);
-    announce();
     const r = { i, n: 0, pass: 0, first: true, next: now() + 0.035, preview };
     run = r;
+    select(i);
+    announce();
     r.timer = setInterval(() => schedule(r), 20);
     device.classList.add('is-playing');
     controls();
@@ -190,16 +196,15 @@
 
   play.addEventListener('click', () => {
     if (run && !run.preview) stop();
-    else start(0);
+    else start(loop.value === 'year' ? current : 0);
   });
-  loop.addEventListener('click', () => {
-    if (!run) return start(current, { repeat: true });
-    looping = !looping;
-    run.preview = false;
+  loop.addEventListener('change', () => {
+    if (run?.preview && loop.value === 'year') run.preview = false;
+    select(current);
     controls();
   });
   pads.forEach((pad, i) => pad.addEventListener('click', () => {
-    if (!run || run.preview) start(i, { preview: true });
+    if (!run || run.preview) start(i, { preview: loop.value !== 'year' });
     else queue(i);
   }));
   story.addEventListener('click', () => stop());
@@ -228,6 +233,13 @@
   select(current);
   controls();
 })();
+
+function nextBar(index, count, mode, preview) {
+  if (preview) return null;
+  if (mode === 'year') return index;
+  if (index + 1 < count) return index + 1;
+  return mode === 'all' ? 0 : null;
+}
 
 // A held year has a four-bar pattern. Answer the melody an octave lower,
 // leave a little space, then play a pickup into the next downbeat.
