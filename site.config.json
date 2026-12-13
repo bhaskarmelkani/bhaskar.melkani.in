@@ -19,8 +19,9 @@
   "aboutTitle": "The last room",
   "readFirst": [
     "I joined OYO in 2014 as its fourth engineer. By the end of my first week, I’d shipped our first website.",
-    "An agent might write that code in an afternoon now. Someone still has to ask what happens when two guests try to book the last room at once.",
-    "I work on how engineers keep learning to ask that question."
+    "A booking page looks simple until you ask what happens when two guests try to book the last room at the same time. I learned to ask questions like that by building the software myself.",
+    "Today, an AI agent could probably build that page in an afternoon. If I’d had one that first week, would I have thought to ask about the last room?",
+    "I now lead Applied AI and Developer Experience at Glovo. Part of my job is figuring out which tasks we can hand over to agents and which ones teach us to be better engineers."
   ],
 
   "eras": [
