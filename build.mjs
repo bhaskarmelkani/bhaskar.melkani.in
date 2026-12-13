@@ -95,7 +95,7 @@ function loadPosts() {
       html: markdown(body),
       minutes: Math.max(1, Math.round(body.split(/\s+/).length / 230))
     };
-  }).filter((p) => !p.draft);
+  }).filter((p) => !p.draft || process.env.PREVIEW_DRAFTS === '1');
   posts.sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug));
   posts.forEach((p, i) => { p.no = `PN-${pad2(i + 1)}`; });
   return posts.reverse(); // newest first
@@ -139,6 +139,15 @@ const year = new Date().getFullYear();
 const footer = `<footer class="foot">${esc(site.model)} owner's manual. © ${year} ${esc(site.name)}. Sound is synthesized in your browser. No cookies, no tracking.</footer>`;
 
 // ---------- Home ----------
+// Multi-role employers can tag the year each role began. The pads show year-end roles.
+function storyId(step) {
+  const job = cfg.career.find(c => c.company === step.company && c.place === step.city);
+  if (!job) return 'sequence';
+  const role = job.roles.filter(r => r.fromYear && r.fromYear <= step.year)
+    .sort((a, b) => b.fromYear - a.fromYear)[0];
+  return role ? 'role-' + role.fromYear : 'job-' + job.steps.split('–')[0];
+}
+
 function deviceHtml() {
   const last = cfg.steps.length - 1;
   const now = cfg.steps[last];
@@ -150,26 +159,40 @@ function deviceHtml() {
     const cells = v.pattern.map((on, i) => `<i class="cell${on ? ' on' : ''}${i === last ? ' cur' : ''}"></i>`).join('');
     return `<div class="voice" data-voice="${esc(v.id)}"><div class="voice-name"><b>${esc(v.name)}</b><span>${esc(v.sound)}</span></div><div class="cells" aria-hidden="true">${cells}</div><button type="button" class="mute" aria-pressed="false" aria-label="Mute ${esc(v.name)}">M</button></div>`;
   }).join('\n');
-  return `<section class="device" id="bm16" aria-label="${esc(site.model)} career sequencer">
+  return `<section class="device" id="bm16" tabindex="-1" aria-label="${esc(site.model)} career sequencer">
 <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
 <div class="dev-head"><div class="brand"><span class="wordmark">MELKANI</span><span class="tag">Career sequencer</span></div><span class="model">${esc(site.model)}</span></div>
 <div class="lcd">
 <div class="lcd-top"><span id="lcd-step">Step ${pad2(last + 1)}/${cfg.steps.length}</span><span>${site.bpm} BPM</span></div>
 <div class="lcd-main" id="lcd-main">${now.year} ${esc(now.company)}</div>
-<div class="lcd-sub" id="lcd-sub">${esc(now.city)}. ${esc(now.event)}</div>
+<div class="lcd-sub">
+<span id="lcd-sub">${esc(now.city)}. ${esc(now.event)}</span>
+<span class="lcd-size" aria-hidden="true">${cfg.steps.map(s => `<span>${esc(s.city)}. ${esc(s.event)}</span>`).join('')}</span>
+</div>
 </div>
 <div class="transport">
 <button type="button" class="key play" id="play" aria-pressed="false" aria-label="Play the sequence, with sound"><svg class="ico-play" aria-hidden="true" width="16" height="16"><path d="M3 1l12 7-12 7z"/></svg><svg class="ico-stop" aria-hidden="true" width="16" height="16"><path d="M2 2h12v12H2z"/></svg><span id="play-text">Play</span></button>
 <span class="run-led" aria-hidden="true"></span>
-<p class="hint">One step per year. Tap a pad to play that year.</p>
+<button type="button" class="sound" id="sound" aria-label="Sound" aria-pressed="true">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg>
+<span id="sound-state">Sound on</span></button>
+<a id="story" class="story" href="#${storyId(now)}">My role at ${esc(now.company)}</a>
+<span class="visually-hidden" id="selection" role="status"></span>
 </div>
 <div class="pads" role="group" aria-label="Years">
 ${pads}
 </div>
 <div class="legend">${legend}</div>
 <div class="voices">
+<button class="mix-toggle" type="button" aria-expanded="false" aria-controls="mixer">
+<span>Voice mixer</span>
+<span class="meter" aria-hidden="true">${cfg.steps.map((step,i) => `<i class="era-${step.era}${i === last ? ' current' : ''}"></i>`).join('')}</span>
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h12"/><path class="vertical" d="M9 3v12"/></svg>
+</button>
+<div id="mixer">
 <div class="voices-head"><span>Voices</span><span>M mutes</span></div>
 ${voices}
+</div>
 </div>
 </section>`;
 }
@@ -180,11 +203,12 @@ function chapterHead(no, title, kicker) {
 
 function homeHtml(posts) {
   const base = '';
-  let n = 0;
+  let n = 1; // Patch notes lead the manual.
 
+  const returnLink = '<a class="return-link" href="#bm16">Back to BM-16</a>';
   const career = cfg.career.map((c) => {
-    const roles = c.roles.map((r) => `<div class="role"><div class="role-title">${esc(r.title)}</div>${r.years ? `<div class="role-years">${esc(r.years)}</div>` : ''}<p>${esc(r.text)}</p>${r.points ? `<ul>${r.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>`).join('');
-    return `<div class="row"><div class="row-key"><b>STEP ${esc(c.steps)}</b></div><div class="row-body"><h3 class="co">${esc(c.company)}, ${esc(c.place)}</h3><div class="co-years">${esc(c.years)}</div>${roles}</div></div>`;
+    const roles = c.roles.map((r) => `<div class="role"${r.fromYear ? ` id="role-${r.fromYear}" tabindex="-1"` : ''}><div class="role-title">${esc(r.title)}</div>${r.years ? `<div class="role-years">${esc(r.years)}</div>` : ''}<p>${esc(r.text)}</p>${r.points ? `<ul>${r.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${r.fromYear ? returnLink : ''}</div>`).join('');
+    return `<div class="row" id="job-${esc(c.steps.split('–')[0])}" tabindex="-1"><div class="row-key"><b>STEP ${esc(c.steps)}</b></div><div class="row-body"><h3 class="co">${esc(c.company)}, ${esc(c.place)}</h3><div class="co-years">${esc(c.years)}</div>${roles}${returnLink}</div></div>`;
   }).join('\n');
 
   const voiceRows = cfg.voices.map((v) => `<div class="row"><div class="row-key"><b>${esc(v.name)}</b><span>Steps ${esc(v.steps)}</span></div><div class="row-body">${esc(v.text)}</div></div>`).join('\n');
@@ -192,10 +216,11 @@ function homeHtml(posts) {
 
   const chSequence = `<section class="chapter" id="sequence">
 ${chapterHead(++n, 'The sequence', 'Career')}
-<p class="ch-intro">Sixteen steps, one per year. Each step shows where I was by the end of that year, and every new employer changes the chord.</p>
+<p class="ch-intro">Each pad shows where I worked at the end of that year. Every new company gets its own chord.</p>
 <div class="rows">
 ${career}
 </div>
+<a class="back" href="#bm16">Back to the sequencer</a>
 </section>`;
 
   const chVoices = `<section class="chapter" id="voices">
@@ -205,15 +230,15 @@ ${chapterHead(++n, 'Voices', 'Skills')}
 ${voiceRows}
 </div>
 <dl class="specs">
-<div class="specs-title caps" style="border-top:0">Specifications</div>
+<div class="specs-title caps"><dt>Specifications</dt><dd></dd></div>
 ${specs}
 </dl>
 </section>`;
 
-  const postRows = posts.map((p) => `<a class="pn" href="${base}posts/${p.slug}.html"><span class="pn-no">${p.no}</span><span class="pn-body"><span class="pn-title">${esc(p.title)}</span><span class="pn-meta">${longDate(p.date)} · ${p.minutes} min read</span></span></a>`).join('\n');
+  const postRows = posts.map((p) => `<a class="pn" href="${base}posts/${p.slug}.html"><span class="pn-no">${p.no}</span><span class="pn-body"><span class="pn-title">${esc(p.title)}</span>${p.summary ? `<span class="pn-summary">${esc(p.summary)}</span>` : ''}<span class="pn-meta">${p.draft ? 'Draft · ' : ''}${longDate(p.date)} · ${p.minutes} min read</span></span></a>`).join('\n');
   const writingLinks = (cfg.writingLinks || []).map((l) => `<a href="${esc(l.url)}" rel="me noopener">${esc(l.label)}</a>`).join(' · ');
   const chNotes = `<section class="chapter" id="patch-notes">
-${chapterHead(++n, 'Patch notes', 'Writing')}
+${chapterHead(1, 'Patch notes', 'Writing')}
 ${cfg.writingNote ? `<p class="ch-intro">${esc(cfg.writingNote)}</p>` : ''}
 ${posts.length ? `<div class="rows">\n${postRows}\n</div>` : ''}
 ${writingLinks ? `<p>${writingLinks}</p>` : ''}
@@ -249,7 +274,7 @@ ${outputs}
   };
   const data = {
     bpm: site.bpm,
-    steps: cfg.steps.map((s) => ({ year: s.year, company: s.company, city: s.city, event: s.event, chord: s.chord })),
+    steps: cfg.steps.map((s) => ({ year: s.year, company: s.company, city: s.city, event: s.event, chord: s.chord, story: storyId(s) })),
     voices: cfg.voices.map((v) => ({ id: v.id, sound: v.sound, pattern: v.pattern }))
   };
   const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -262,24 +287,24 @@ ${outputs}
 <a class="skip" href="#manual">Skip to the manual</a>
 <div class="page">
 <header class="cover">
-<div class="cover-bar caps"><span>Owner's manual</span><nav aria-label="Sections"><a href="#sequence">Career</a><a href="#voices">Skills</a><a href="#patch-notes">Writing</a><a href="#outputs">Links</a></nav></div>
-<h1>${esc(site.name)}</h1>
-<p class="lede">${esc(cfg.lede)}</p>
+<div class="cover-bar caps"><span class="identity"><img src="favicon.svg" width="26" height="26" alt=""><span>BM-16 <span class="edition"> / Owner’s manual</span></span></span><nav aria-label="Sections"><a href="#patch-notes">Writing</a><a href="#sequence">Career</a><a href="#voices">Skills</a><a href="#outputs">Links</a></nav></div>
+<div class="intro">
+<div><h1>${esc(site.name)}</h1><p class="lede">${esc(cfg.lede)}</p></div>
+<div class="guide"><p><span class="full-intro">${esc(cfg.instrumentIntro)}</span><span class="short-intro">${cfg.steps.length} years, ${cfg.steps.length} beats.</span></p><p>Press play or tap a year.</p></div>
+</div>
 </header>
 
 ${deviceHtml()}
 
 <main class="manual" id="manual">
-<div class="col">
-<section class="chapter" aria-label="Read this first">
-<div class="ch-head"><h2>Read this first</h2><span class="caps">About</span></div>
+<section class="chapter" id="about">
+<div class="ch-head"><h2>Where does the week go?</h2><span class="caps">About</span></div>
 <div class="read-first">${cfg.readFirst.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 </section>
+${chNotes}
 ${chSequence}
-</div>
 <div class="col">
 ${chVoices}
-${chNotes}
 ${chTapes}
 ${chOutputs}
 </div>
@@ -312,7 +337,7 @@ function postHtml(p) {
 <header class="post-head">
 <span class="post-no">${p.no}</span>
 <h1>${esc(p.title)}</h1>
-<div class="post-meta">${longDate(p.date)} · ${p.minutes} min read</div>
+<div class="post-meta">${p.draft ? 'Draft · ' : ''}${longDate(p.date)} · ${p.minutes} min read</div>
 </header>
 <div class="prose">
 ${p.html}
@@ -397,7 +422,7 @@ cpSync(join(root, 'src', 'bm16.js'), join(out, 'assets', 'bm16.js'));
 writeFileSync(join(out, 'index.html'), homeHtml(posts));
 for (const p of posts) writeFileSync(join(out, 'posts', `${p.slug}.html`), postHtml(p));
 writeFileSync(join(out, '404.html'), notFoundHtml());
-writeFileSync(join(out, 'feed.xml'), feedXml(posts));
-writeFileSync(join(out, 'sitemap.xml'), sitemapXml(posts));
+writeFileSync(join(out, 'feed.xml'), feedXml(posts.filter(p => !p.draft)));
+writeFileSync(join(out, 'sitemap.xml'), sitemapXml(posts.filter(p => !p.draft)));
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built ${posts.length} patch note(s) and the home page into ${process.env.OUT || 'dist'}/`);

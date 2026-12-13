@@ -12,11 +12,15 @@
     "bpm": 122
   },
 
-  "lede": "I lead Applied AI and Developer Experience at Glovo, focusing on how engineers use AI to build, ship, and run software. My career fits a drum machine exactly: 16 steps, 16 years. Press play.",
+  "lede": "I lead Applied AI and Developer Experience at Glovo. I study how AI changes the way engineers work and learn.",
+
+  "instrumentIntro": "I turned 16 years of my career into a drum loop. Each beat is a year.",
 
   "readFirst": [
-    "What draws me to Developer Experience is a broader curiosity about how AI reshapes the human side of engineering: how work changes, how skills evolve, and how teams adapt. Speed and adoption metrics only tell part of that story.",
-    "As agents take on more execution, engineers can easily get sidelined or stuck supervising tools. I focus on evolving both the systems and the habits around them: better context for agents, less recurring drudgery, and a way of working where engineers grow and stay in charge of the decisions that matter."
+    "I joined OYO in 2014 as its fourth engineer. We managed 18 hotels with a call center and spreadsheets. By the end of my first week, I’d shipped our first website.",
+    "If an agent had written the code in an afternoon, how much of that week would we have saved? Someone would still have to ask, “What if two guests try to book the last room at once?”",
+    "Years later, I wrote an internal report at Glovo on AI and engineering productivity. I could count how often we shipped changes and how often we rolled them back. One question was harder to answer.",
+    "If an agent builds the booking flow, how does a new engineer learn to ask about the last room?"
   ],
 
   "eras": [
@@ -41,7 +45,7 @@
     { "year": 2023, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Engineering manager. Incident commander." },
     { "year": 2024, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Started Stanford LEAD." },
     { "year": 2025, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Finished Stanford LEAD. Senior engineering manager." },
-    { "year": 2026, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Senior engineering manager, Applied AI." }
+    { "year": 2026, "company": "Glovo", "city": "Barcelona", "era": 2, "chord": "Am7", "event": "Started Glovo’s Applied AI team." }
   ],
 
   "voices": [
@@ -77,25 +81,25 @@
       "steps": "10–16", "company": "Glovo", "place": "Barcelona", "years": "Aug 2020 – now",
       "roles": [
         {
-          "title": "Senior Engineering Manager, Applied AI", "years": "Sep 2026 – now",
-          "text": "I lead Developer Experience and established Glovo's Applied AI team with a simple brief: make AI useful for engineers without sidelining them or trading away their focus.",
+          "fromYear": 2026, "title": "Senior Engineering Manager, Applied AI", "years": "Sep 2026 – now",
+          "text": "I started Glovo’s Applied AI team. We build tools for engineers and study what changes when they use them.",
           "points": [
-            "AI tooling and agent context: a model gateway, model catalog, and coding tools, configured with strong defaults and clear context.",
-            "Maintenance and support agents that handle recurring toil, such as removing dead code and cleaning up unused resources.",
-            "AI usage and spend, and an internal report on how AI shifts engineering productivity, delivery, and quality.",
-            "Co-founded the AI Engineering Guild, write a weekly internal newsletter, and run training sessions for AI champions."
+            "Give coding agents access to the code, documentation and conventions they need to make a change.",
+            "Automate routine maintenance, like removing dead code and unused resources.",
+            "Track AI costs alongside delivery speed and quality. I wrote our internal report on how those measures changed as more engineers started using AI.",
+            "I co-founded the AI Engineering Guild, write a weekly newsletter and run training sessions for engineers."
           ]
         },
         {
-          "title": "Senior Engineering Manager, Post-Order Experience", "years": "Sep 2025 – Sep 2026",
+          "fromYear": 2025, "title": "Senior Engineering Manager, Post-Order Experience", "years": "Sep 2025 – Sep 2026",
           "text": "Led two engineering teams through Engineering Managers: one focused on order tracking, notifications, addresses, and reviews, and a second team I created from scratch to unify the Help Center, support chat, refunds, and phone masking. From January 2026, also led Glovo's engineering AI initiatives."
         },
         {
-          "title": "Engineering Manager", "years": "Jul 2021 – Sep 2025",
+          "fromYear": 2021, "title": "Engineering Manager", "years": "Jul 2021 – Sep 2025",
           "text": "Led the team responsible for order tracking, push and email notifications, ratings and reviews, delivery addresses, and customer profiles. Launched Glovo Island for live order tracking on iOS. Served as incident commander for customer-facing systems, and led engineering initiatives for Glovo's Abilities ERG."
         },
         {
-          "title": "Senior Software Engineer", "years": "Aug 2020 – Jul 2021",
+          "fromYear": 2020, "title": "Senior Software Engineer", "years": "Aug 2020 – Jul 2021",
           "text": "Built post-order features: cancel an order, request a refund, change an address, and track an order in real time. Developed the platform that sends push and email notifications to customers, partners, and couriers."
         }
       ]
@@ -136,7 +140,7 @@
   "specs": [
     ["Type", "Senior Engineering Manager, Applied AI"],
     ["Steps", "16, one per year, 2011 to 2026"],
-    ["Voices", "Build, Found, Lead, AI"],
+    ["Voices", "Role, Build, Found, Lead, AI"],
     ["Tempo", "122 BPM"],
     ["Made in", "India"],
     ["Installed in", "Barcelona"],
@@ -145,7 +149,7 @@
     ["Sound engine", "Web Audio, synthesized in your browser"]
   ],
 
-  "writingNote": "I write in plain language about giving agents better context and how engineering work evolves as tools get faster. More of it is on LinkedIn and X.",
+  "writingNote": "I write about how engineering teams work with AI and the things I build on the side.",
 
   "writingLinks": [
     { "label": "Posts on LinkedIn", "url": "https://www.linkedin.com/in/bhaskarmelkani/recent-activity/all/" },

@@ -21,6 +21,16 @@
   var lcdMain = document.getElementById('lcd-main');
   var lcdSub = document.getElementById('lcd-sub');
 
+  var story = document.getElementById('story');
+  var sound = document.getElementById('sound');
+  var selection = document.getElementById('selection');
+  var audible = true;
+  var mixerToggle = device.querySelector('.mix-toggle');
+  var meter = mixerToggle.querySelectorAll('.meter i');
+  mixerToggle.addEventListener('click', function () {
+    var expanded = mixerToggle.getAttribute('aria-expanded') === 'true';
+    mixerToggle.setAttribute('aria-expanded', String(!expanded));
+  });
   var rows = {};
   voices.forEach(function (v) {
     var el = device.querySelector('.voice[data-voice="' + v.id + '"]');
@@ -35,6 +45,8 @@
     var prev = cur;
     cur = i;
     var s = steps[i];
+    meter[prev].classList.remove('current');
+    meter[i].classList.add('current');
     if (pads[prev]) { pads[prev].classList.remove('is-lit'); pads[prev].setAttribute('aria-pressed', 'false'); }
     if (pads[i]) { pads[i].classList.add('is-lit'); pads[i].setAttribute('aria-pressed', 'true'); }
     Object.keys(rows).forEach(function (id) {
@@ -45,7 +57,32 @@
     lcdStep.textContent = 'Step ' + pad2(i + 1) + '/' + N;
     lcdMain.textContent = s.year + ' ' + s.company;
     lcdSub.textContent = s.city + '. ' + s.event;
+    if (!timer) {
+      story.href = '#' + s.story;
+      story.textContent = 'My role at ' + s.company;
+      selection.textContent = lcdMain.textContent + '. ' + lcdSub.textContent;
+    }
   }
+
+  function labelPlay() {
+    playBtn.setAttribute('aria-label', timer ? 'Stop the sequence' :
+      'Play the sequence' + (audible ? ', with sound' : ', silently'));
+  }
+
+  sound.addEventListener('click', function () {
+    audible = !audible;
+    sound.setAttribute('aria-pressed', String(audible));
+    document.getElementById('sound-state').textContent = audible ? 'Sound on' : 'Sound off';
+    if (master) master.gain.setTargetAtTime(audible ? 0.8 : 0, ac.currentTime, 0.005);
+    labelPlay();
+  });
+
+  story.addEventListener('click', function (event) {
+    if (timer) {
+      event.preventDefault();
+      stop();
+    }
+  });
 
   /* ---------- Sound ---------- */
   // Chords: [bass MIDI note, [chord MIDI notes]]
@@ -70,7 +107,7 @@
     try { ac = new AC(); } catch (e) { ac = null; return null; }
     var comp = ac.createDynamicsCompressor();
     comp.connect(ac.destination);
-    master = ac.createGain(); master.gain.value = 0.8; master.connect(comp);
+    master = ac.createGain(); master.gain.value = audible ? 0.8 : 0; master.connect(comp);
     pump = ac.createGain(); pump.connect(master);
     delay = ac.createDelay(1); delay.delayTime.value = beat * 0.75;
     var fb = ac.createGain(); fb.gain.value = 0.35;
@@ -164,7 +201,7 @@
     if (ac) {
       if (nextTime < ac.currentTime - 0.2) nextTime = ac.currentTime + 0.05;
       while (nextTime < ac.currentTime + 0.15) {
-        hit(nextStep, nextTime);
+        if (audible) hit(nextStep, nextTime);
         later(nextStep, (nextTime - ac.currentTime) * 1000);
         nextStep = (nextStep + 1) % N;
         nextTime += beat;
@@ -175,7 +212,10 @@
       if (now >= nextTime) { show(nextStep); nextStep = (nextStep + 1) % N; nextTime = now + beat; }
     }
   }
-  function later(i, ms) { setTimeout(function () { if (timer) show(i); }, Math.max(0, ms)); }
+  function later(i, ms) {
+    var run = timer;
+    setTimeout(function () { if (timer === run) show(i); }, Math.max(0, ms));
+  }
 
   function start() {
     if (timer) return;
@@ -187,8 +227,10 @@
     timer = setInterval(schedule, 25);
     device.classList.add('is-playing');
     playBtn.setAttribute('aria-pressed', 'true');
-    playBtn.setAttribute('aria-label', 'Stop the sequence');
+    labelPlay();
     playText.textContent = 'Stop';
+    story.textContent = 'Pause to read';
+    story.href = '#bm16';
   }
 
   function stop() {
@@ -196,16 +238,18 @@
     clearInterval(timer); timer = null;
     device.classList.remove('is-playing');
     playBtn.setAttribute('aria-pressed', 'false');
-    playBtn.setAttribute('aria-label', 'Play the sequence, with sound');
+    labelPlay();
     playText.textContent = 'Play';
+    show(cur);
   }
 
   playBtn.addEventListener('click', function () { if (timer) stop(); else start(); });
 
   pads.forEach(function (p, i) {
     p.addEventListener('click', function () {
+      stop();
       show(i);
-      if (timer) { nextStep = i; return; }
+      if (!audible) return;
       pauseTapes();
       if (!ensureAudio()) return;
       if (ac.state === 'suspended') wake();
