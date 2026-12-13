@@ -16,12 +16,14 @@
 
   "instrumentIntro": "I turned 16 years of my career into a track. Each year gets four beats.",
 
-  "aboutTitle": "The last room",
+  "aboutTitle": "The rest of the week",
   "readFirst": [
-    "I joined OYO in 2014 as its fourth engineer. By the end of my first week, I’d shipped our first website.",
-    "A booking page looks simple until you ask what happens when two guests try to book the last room at the same time. I learned to ask questions like that by building the software myself.",
-    "Today, an AI agent could probably build that page in an afternoon. If I’d had one that first week, would I have thought to ask about the last room?",
-    "I now lead Applied AI and Developer Experience at Glovo. Part of my job is figuring out which tasks we can hand over to agents and which ones teach us to be better engineers."
+    "In 2014, I joined OYO as its fourth engineer. In my first week, I designed and built our first website. Over the next year and a half, I helped build the product, hire engineers and grow the team from four to over a hundred.",
+    "Today, with an AI agent, I could probably build that first website in an afternoon.",
+    "I often wonder what I would have done with the rest of that week.",
+    "Maybe I’d have spent more time talking to customers, watching them use the website, or trying three different designs before settling on one.",
+    "What makes a good engineer hasn’t changed all that much. Curiosity, judgment, understanding the problem and knowing what’s worth building. AI gives us an opportunity to spend more time on those things.",
+    "That’s what I work on today, leading Applied AI and Developer Experience at Glovo."
   ],
 
   "eras": [
