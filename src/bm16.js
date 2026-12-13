@@ -138,12 +138,22 @@
     controls();
   }
 
+  // Convert a time on the page clock to the audio clock. currentTime moves in
+  // blocks, so a fresh reading for every note shifts each one by a few
+  // milliseconds. Hold one offset per run and only nudge it.
+  function audioTime(r, when) {
+    const offset = context.currentTime - now();
+    if (context.state !== 'running' || r.offset === undefined || offset < r.offset - 0.03) r.offset = offset;
+    else r.offset = Math.max(offset, r.offset - 0.0003);
+    return Math.max(context.currentTime, when + r.offset);
+  }
+
   // Plan only the next few milliseconds of sound. Keep the performance clock
   // independent so a suspended AudioContext cannot freeze the lights.
   function schedule(r) {
     const time = now();
     if (r.next < time - tick) r.next = time + 0.015;
-    while (r.next <= time + 0.055) {
+    while (r.next <= time + 0.1) {
       const when = r.next;
       if (queued !== null && r.n % 4 === 0) {
         r.pass = 0;
@@ -168,7 +178,7 @@
       const wait = Math.max(0, when + swing - now());
       // Schedule the downbeat even while mobile browsers are resuming audio.
       if (audible && synth && (context.state === 'running' || r.first)) {
-        const at = context.currentTime + wait;
+        const at = audioTime(r, when + swing);
         for (const event of loopNotes(notesAt(step, n), r.pass, n)) {
           if (!rows.get(event.voice)?.muted) synth.play(event, at);
         }

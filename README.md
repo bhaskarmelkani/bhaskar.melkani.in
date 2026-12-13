@@ -23,7 +23,7 @@ Play starts in **Loop all**. The last two notes of 2026 lead back to 2011 withou
 
 Tap a year during playback to jump on the next beat. When stopped, tapping a year previews one bar unless Loop year is selected. Sound switches the audio on and off while the display keeps time.
 
-Run `node --test` to check the score and playback logic.
+Run `npm test` to check the score and playback logic. The deploy workflow runs the same tests before it builds.
 
 ## Change the content
 

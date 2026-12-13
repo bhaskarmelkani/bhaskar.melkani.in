@@ -224,7 +224,7 @@ function homeHtml(posts) {
 
   const chSequence = `<section class="chapter" id="sequence">
 ${chapterHead(++n, 'The sequence', 'Career')}
-<p class="ch-intro">Play loops all 16 years, four beats each. Tap a year to preview it, or jump on the next beat during playback. Choose Loop year to hear four variations of one year, or Loop off to stop after 2026.</p>
+<p class="ch-intro">Each year is a four-beat bar. Play loops all 16. Tap a year to hear it on its own.</p>
 <div class="rows">
 ${career}
 </div>
@@ -233,7 +233,7 @@ ${career}
 
   const chVoices = `<section class="chapter" id="voices">
 ${chapterHead(++n, 'Voices', 'Skills')}
-<p class="ch-intro">Each row shows when a skill came into play. Mute a row to hear what it adds. Listen for the AI melody in 2016, 2017 and 2026.</p>
+<p class="ch-intro">Each row shows when a skill came into play. Mute a row to hear what it adds.</p>
 <div class="rows">
 ${voiceRows}
 </div>
