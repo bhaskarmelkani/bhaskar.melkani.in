@@ -38,6 +38,7 @@ Everything on the home page comes from `site.config.json`.
 | `voices` | The rows under the pads: which years light up, and which sound plays (`clap`, `hats`, `rim`, `pads`, `arp`) |
 | `career` | The career chapter. Give a role a `fromYear` and the pads for those years link to it |
 | `specs` | The specifications table |
+| `projects` | The Projects chapter: name, year, link, image, paragraphs and links |
 | `outputs` | The links at the bottom |
 | `tapes` | Music in the "Line in" chapter (see below) |
 
@@ -60,6 +61,10 @@ The post, in Markdown.
 ```
 
 Run the build. The post gets the next `PN-` number, a page at `/posts/some-slug.html`, and an entry in `feed.xml` and `sitemap.xml`. Add `draft: true` to keep a post out of the build. To read drafts locally, build with `PREVIEW_DRAFTS=1 node build.mjs`.
+
+Two more optional keys: `image` (with `imageAlt`) is a cover shown above the text and used for link previews, for example `images/posts/some-slug.webp` in `static/`. `source` adds a "First published on X" link at the end.
+
+In the post body, link to images as `../images/posts/name.webp`.
 
 Supported Markdown: headings, paragraphs, lists, links, images, bold, italic, quotes, inline code and code blocks.
 

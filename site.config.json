@@ -156,6 +156,23 @@
     { "label": "Posts on X", "url": "https://x.com/bhaskarmelkani" }
   ],
 
+  "projects": [
+    {
+      "name": "SFW Sans",
+      "years": "2026",
+      "url": "https://sfw-sans.vercel.app/",
+      "image": "images/sfw-sans.webp",
+      "text": [
+        "A font that hides swear words in English and Spanish as you type. The masking is 5,556 OpenType rules inside the font file, so there’s no script and no server, and the text underneath never changes.",
+        "On 657 test sentences kept out of tuning, it hid 75% of the swear words, and 91% of what it hid was right."
+      ],
+      "links": [
+        { "label": "Try it", "url": "https://sfw-sans.vercel.app/" },
+        { "label": "Code on GitHub", "url": "https://github.com/bhaskarmelkani/sfw-sans" }
+      ]
+    }
+  ],
+
   "tapesNote": "Mixes and tracks. Starting one stops the sequencer.",
   "tapes": [],
 

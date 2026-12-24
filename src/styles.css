@@ -269,8 +269,8 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 @media (max-width: 979px) {
   .col { display: contents; }
   .manual .chapter { max-width: 720px; }
-  #about { order: 1; } #patch-notes { order: 2; } #sequence { order: 3; }
-  #voices { order: 4; } #line-in { order: 5; } #outputs { order: 6; }
+  #about { order: 1; } #patch-notes { order: 2; } #projects { order: 3; } #sequence { order: 4; }
+  #voices { order: 5; } #line-in { order: 6; } #outputs { order: 7; }
 }
 .chapter { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
 .ch-head { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; border-top: 2px solid var(--ink); }
@@ -314,6 +314,12 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 .pn-meta { font-size: 14px; color: var(--ink-2); }
 .pn:hover .pn-title { text-decoration: underline; }
 
+.project { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.project-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.project-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.project-head a { text-decoration: none; }
+.project-head a:hover { text-decoration: underline; }
+
 .tape { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .tape-head { display: flex; align-items: baseline; gap: 14px; }
 .tape-head b { font-size: 13px; letter-spacing: 0.08em; }
@@ -339,6 +345,8 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 .post-no { font-family: var(--display); font-size: 26px; line-height: 1; color: var(--hot-ink); }
 .post h1 { font-size: clamp(34px, 9vw, 56px); line-height: 1; }
 .post-meta { font-size: 14px; color: var(--ink-2); }
+.post-cover { display: block; width: 100%; height: auto; margin-bottom: 24px; border-radius: 8px; }
+.post-source { margin-top: 28px; font-size: 14px; color: var(--ink-2); }
 .prose { font-size: 19px; line-height: 1.55; }
 .prose > * + * { margin-top: 18px; }
 .prose h2 { margin: 36px 0 0; font-size: 24px; line-height: 1.2; }
@@ -350,6 +358,7 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 .prose pre { overflow-x: auto; padding: 14px 16px; border-radius: 8px; background: var(--body); color: var(--panel-text); font-size: 15px; line-height: 1.45; }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
 .prose blockquote { margin-left: 0; margin-right: 0; padding-left: 16px; border-left: 3px solid var(--ink); }
+.prose blockquote > * + * { margin-top: 12px; }
 .prose img { max-width: 100%; height: auto; border-radius: 8px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
