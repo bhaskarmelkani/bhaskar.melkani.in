@@ -93,6 +93,9 @@ function loadPosts() {
       date: meta.date,
       summary: meta.summary || '',
       draft: meta.draft === 'true',
+      image: meta.image || '',
+      imageAlt: meta.imageAlt || '',
+      source: meta.source || '',
       html: markdown(body),
       minutes: Math.max(1, Math.round(body.split(/\s+/).length / 230))
     };
@@ -106,7 +109,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const longDate = (d) => { const [y, m, day] = d.split('-').map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
 
 // ---------- Shared HTML ----------
-function head({ title, description, path, base, type = 'website', extra = '' }) {
+function head({ title, description, path, base, type = 'website', image = '', extra = '' }) {
   const url = site.url + path;
   return `<!doctype html>
 <html lang="${esc(site.language || 'en')}">
@@ -121,9 +124,9 @@ function head({ title, description, path, base, type = 'website', extra = '' }) 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${esc(site.url)}/og.png">
+<meta property="og:image" content="${esc(site.url)}/${esc(image || 'og.png')}">${image ? '' : `
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="630">`}
 <meta name="twitter:card" content="summary_large_image">
 ${site.xHandle ? `<meta name="twitter:creator" content="${esc(site.xHandle)}">\n` : ''}<meta name="theme-color" content="#EEEFEB">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
@@ -212,6 +215,7 @@ function chapterHead(no, title, kicker) {
 function homeHtml(posts) {
   const base = '';
   let n = 1; // Patch notes lead the manual.
+  const projectsNo = (cfg.projects || []).length ? ++n : 0; // Projects come next.
 
   const returnLink = '<a class="return-link" href="#bm16">Back to BM-16</a>';
   const career = cfg.career.map((c) => {
@@ -245,6 +249,19 @@ ${specs}
 
   const postRows = posts.map((p) => `<a class="pn" href="${base}posts/${p.slug}.html"><span class="pn-no">${p.no}</span><span class="pn-body"><span class="pn-title">${esc(p.title)}</span>${p.summary ? `<span class="pn-summary">${esc(p.summary)}</span>` : ''}<span class="pn-meta">${p.draft ? 'Draft · ' : ''}${longDate(p.date)} · ${p.minutes} min read</span></span></a>`).join('\n');
   const writingLinks = (cfg.writingLinks || []).map((l) => `<a href="${esc(l.url)}" rel="me noopener">${esc(l.label)}</a>`).join(' · ');
+  const projects = (cfg.projects || []);
+  const chProjects = projects.length ? `<section class="chapter" id="projects">
+${chapterHead(projectsNo, 'Projects', 'Portfolio')}
+<div class="rows">
+${projects.map((p) => `<article class="project">
+${p.image ? `<a class="project-shot" href="${esc(p.url)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${base}${esc(p.image)}" alt="" loading="lazy"></a>` : ''}
+<div class="project-head"><h3 class="co"><a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a></h3><span class="co-years">${esc(p.years)}</span></div>
+${p.text.map((t) => `<p>${esc(t)}</p>`).join('')}
+<p class="project-links">${p.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>
+</article>`).join('\n')}
+</div>
+</section>` : '';
+
   const chNotes = `<section class="chapter" id="patch-notes">
 ${chapterHead(1, 'Patch notes', 'Writing')}
 ${cfg.writingNote ? `<p class="ch-intro">${esc(cfg.writingNote)}</p>` : ''}
@@ -295,7 +312,7 @@ ${outputs}
 <a class="skip" href="#manual">Skip to the manual</a>
 <div class="page">
 <header class="cover">
-<div class="cover-bar caps"><span class="identity"><img src="favicon.svg" width="26" height="26" alt=""><span>BM-16 <span class="edition"> / Owner’s manual</span></span></span><nav aria-label="Sections"><a href="#patch-notes">Writing</a><a href="#sequence">Career</a><a href="#voices">Skills</a><a href="#outputs">Links</a></nav></div>
+<div class="cover-bar caps"><span class="identity"><img src="favicon.svg" width="26" height="26" alt=""><span>BM-16 <span class="edition"> / Owner’s manual</span></span></span><nav aria-label="Sections"><a href="#patch-notes">Writing</a>${(cfg.projects || []).length ? '<a href="#projects">Projects</a>' : ''}<a href="#sequence">Career</a><a href="#voices">Skills</a><a href="#outputs">Links</a></nav></div>
 <div class="intro">
 <div><h1>${esc(site.name)}</h1><p class="lede">${esc(cfg.lede)}</p></div>
 <div class="guide"><p><span class="full-intro">${esc(cfg.instrumentIntro)}</span><span class="short-intro">${cfg.steps.length} years, ${cfg.steps.length} bars.</span></p><p>Press play or tap a year.</p></div>
@@ -314,6 +331,7 @@ ${chSequence}
 </div>
 <div class="col">
 ${chNotes}
+${chProjects}
 ${chVoices}
 ${chTapes}
 ${chOutputs}
@@ -336,7 +354,7 @@ function postHtml(p) {
     author: { '@type': 'Person', name: site.name, url: site.url + '/' }, url: `${site.url}/posts/${p.slug}.html`
   };
   return `${head({
-    title: `${p.title} · ${site.name}`, description: p.summary || site.description, path: `/posts/${p.slug}.html`, base, type: 'article',
+    title: `${p.title} · ${site.name}`, description: p.summary || site.description, path: `/posts/${p.slug}.html`, base, type: 'article', image: p.image,
     extra: `<meta property="article:published_time" content="${p.date}">\n<script type="application/ld+json">${JSON.stringify(article).replace(/</g, '\\u003c')}</script>\n`
   })}
 <body>
@@ -349,10 +367,10 @@ function postHtml(p) {
 <h1>${esc(p.title)}</h1>
 <div class="post-meta">${p.draft ? 'Draft · ' : ''}${longDate(p.date)} · ${p.minutes} min read</div>
 </header>
-<div class="prose">
+${p.image ? `<img class="post-cover" src="${base}${esc(p.image)}" alt="${esc(p.imageAlt)}">\n` : ''}<div class="prose">
 ${p.html}
 </div>
-</article>
+${p.source ? `<p class="post-source">First published <a href="${esc(p.source)}" rel="noopener">on X</a>.</p>\n` : ''}</article>
 ${footer}
 </div>
 <script>(function(){var b=document.getElementById('progress');function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,window.scrollY/m*100):0)+'%'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
@@ -391,7 +409,7 @@ function feedXml(posts) {
 <guid isPermaLink="true">${site.url}/posts/${p.slug}.html</guid>
 <pubDate>${new Date(p.date + 'T09:00:00Z').toUTCString()}</pubDate>
 <description>${esc(p.summary)}</description>
-<content:encoded><![CDATA[${p.html.replace(/]]>/g, ']]]]><![CDATA[>')}]]></content:encoded>
+<content:encoded><![CDATA[${p.html.replace(/src="\.\.\//g, `src="${site.url}/`).replace(/]]>/g, ']]]]><![CDATA[>')}]]></content:encoded>
 </item>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
