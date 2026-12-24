@@ -3,7 +3,7 @@ title: "Prompt Caching: Quietly Cutting 90% Off Your Coding Agent Bill"
 date: 2026-12-08
 summary: How prompt caching works, the math of a 40-step session, and the 7 ways you break the cache without noticing.
 image: images/posts/prompt-caching.webp
-imageAlt: "Illustration: a cached context of over 100,000 tokens with 2,500 new tokens added at step 40, and a cost of $5.10 without the cache against $0.53 with it."
+imageAlt: "Illustration: a cached context of over 100,000 tokens with 2,500 new tokens added at step 40, and a 40-step session cost of $5.10 without the cache against $0.53 with it."
 source: https://x.com/bhaskarmelkani/status/2130334981784523203
 ---
 
