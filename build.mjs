@@ -255,18 +255,23 @@ ${chapterHead(projectsNo, 'Projects', 'Portfolio')}
 <div class="rows">
 ${projects.map((p) => `<article class="project">
 ${p.image ? `<a class="project-shot" href="${esc(p.url)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${base}${esc(p.image)}" alt="" loading="lazy"></a>` : ''}
-<div class="project-head"><h3 class="co"><a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a></h3><span class="co-years">${esc(p.years)}</span></div>
+<div class="project-head"><h3 class="co">${p.url ? `<a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h3><span class="co-years">${esc(p.years)}</span></div>
 ${p.text.map((t) => `<p>${esc(t)}</p>`).join('')}
-<p class="project-links">${p.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>
+${(p.links || []).length ? `<p class="project-links">${p.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>` : ''}
 </article>`).join('\n')}
 </div>
 </section>` : '';
 
+  const press = (cfg.press || []);
   const chNotes = `<section class="chapter" id="patch-notes">
 ${chapterHead(1, 'Patch notes', 'Writing')}
 ${cfg.writingNote ? `<p class="ch-intro">${esc(cfg.writingNote)}</p>` : ''}
 ${posts.length ? `<div class="rows">\n${postRows}\n</div>` : ''}
 ${writingLinks ? `<p>${writingLinks}</p>` : ''}
+${press.length ? `<h3 class="press-title">In the press</h3>
+<div class="rows">
+${press.map((p) => `<article class="press"><a href="${esc(p.url)}" rel="noopener">${esc(p.title)}</a><p>${esc(p.outlet)} · ${esc(p.date)}</p></article>`).join('\n')}
+</div>` : ''}
 </section>`;
 
   const tapes = (cfg.tapes || []);

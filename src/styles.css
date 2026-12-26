@@ -316,6 +316,11 @@ h1 { margin: 0; font-size: clamp(44px, 13vw, 96px); line-height: 0.92; font-weig
 
 .project { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .project-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.press-title { margin: 28px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.press { padding: 14px 0; border-top: 1px solid var(--rule); }
+.press a { font-weight: 600; text-decoration: none; }
+.press a:hover { text-decoration: underline; }
+.press p { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
 .project-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
 .project-head a { text-decoration: none; }
 .project-head a:hover { text-decoration: underline; }

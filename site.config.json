@@ -156,6 +156,15 @@
     { "label": "Posts on X", "url": "https://x.com/bhaskarmelkani" }
   ],
 
+  "press": [
+    {
+      "title": "Glovo engineering manager explains how AI reshaped developer roles and workflows",
+      "outlet": "Digital Infrastructure",
+      "date": "18 December 2026",
+      "url": "https://digitalinfrastructure.news/blogs/25392-glovo-engineering-manager-explains-how-ai-reshaped-developer-roles-and-workflows"
+    }
+  ],
+
   "projects": [
     {
       "name": "SFW Sans",
@@ -169,6 +178,71 @@
       "links": [
         { "label": "Try it", "url": "https://sfw-sans.vercel.app/" },
         { "label": "Code on GitHub", "url": "https://github.com/bhaskarmelkani/sfw-sans" }
+      ]
+    },
+    {
+      "name": "Learn AI",
+      "years": "2026",
+      "url": "https://learn-ai.es",
+      "image": "images/learn-ai.webp",
+      "text": [
+        "Two free courses, 25 short chapters in all, for building a feel for how AI works. The Python exercises and small AI labs run in your browser."
+      ],
+      "links": [
+        {
+          "label": "Start learning",
+          "url": "https://learn-ai.es"
+        },
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/bhaskarmelkani/learn-ai"
+        }
+      ]
+    },
+    {
+      "name": "Copilot budget for OpenCode",
+      "years": "2026",
+      "url": "https://github.com/bhaskarmelkani/opencode-copilot-budget",
+      "text": [
+        "A plugin that shows how many GitHub Copilot premium requests you have left, in the OpenCode sidebar. The bar turns red at 90%."
+      ],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/bhaskarmelkani/opencode-copilot-budget"
+        },
+        {
+          "label": "npm",
+          "url": "https://www.npmjs.com/package/opencode-copilot-budget"
+        }
+      ]
+    },
+    {
+      "name": "Claudex",
+      "years": "2026",
+      "url": "https://github.com/bhaskarmelkani/claudex",
+      "text": [
+        "A Claude Code plugin that has Claude and Codex argue over a technical decision before you get an answer. You watch both sides in the terminal."
+      ],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/bhaskarmelkani/claudex"
+        }
+      ]
+    },
+    {
+      "name": "Sourcery",
+      "years": "2025–2026",
+      "text": [
+        "A test project for asking questions about code across several repositories. It keeps the code as a graph and as embeddings, and an agent searches both to answer."
+      ]
+    },
+    {
+      "name": "Manito",
+      "years": "2025",
+      "text": [
+        "A test project for booking home services in Barcelona by chat. You say what needs doing, and an agent finds a provider, works out the price and makes the booking."
       ]
     }
   ],
