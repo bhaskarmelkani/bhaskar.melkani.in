@@ -156,6 +156,15 @@
     { "label": "Posts on X", "url": "https://x.com/bhaskarmelkani" }
   ],
 
+  "press": [
+    {
+      "title": "Glovo engineering manager explains how AI reshaped developer roles and workflows",
+      "outlet": "Digital Infrastructure",
+      "date": "18 December 2026",
+      "url": "https://digitalinfrastructure.news/blogs/25392-glovo-engineering-manager-explains-how-ai-reshaped-developer-roles-and-workflows"
+    }
+  ],
+
   "projects": [
     {
       "name": "SFW Sans",

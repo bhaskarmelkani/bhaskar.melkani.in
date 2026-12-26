@@ -38,6 +38,7 @@ Everything on the home page comes from `site.config.json`.
 | `voices` | The rows under the pads: which years light up, and which sound plays (`clap`, `hats`, `rim`, `pads`, `arp`) |
 | `career` | The career chapter. Give a role a `fromYear` and the pads for those years link to it |
 | `specs` | The specifications table |
+| `press` | Articles about you, listed under Patch notes: title, outlet, date and link |
 | `projects` | The Projects chapter: name, year, link, image, paragraphs and links |
 | `outputs` | The links at the bottom |
 | `tapes` | Music in the "Line in" chapter (see below) |
