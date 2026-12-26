@@ -39,7 +39,7 @@ Everything on the home page comes from `site.config.json`.
 | `career` | The career chapter. Give a role a `fromYear` and the pads for those years link to it |
 | `specs` | The specifications table |
 | `press` | Articles about you, listed under Patch notes: title, outlet, date and link |
-| `projects` | The Projects chapter: name, year, link, image, paragraphs and links |
+| `projects` | The Projects chapter: name, year and paragraphs, plus an optional link, image and list of links |
 | `outputs` | The links at the bottom |
 | `tapes` | Music in the "Line in" chapter (see below) |
 

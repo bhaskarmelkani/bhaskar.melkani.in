@@ -255,9 +255,9 @@ ${chapterHead(projectsNo, 'Projects', 'Portfolio')}
 <div class="rows">
 ${projects.map((p) => `<article class="project">
 ${p.image ? `<a class="project-shot" href="${esc(p.url)}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${base}${esc(p.image)}" alt="" loading="lazy"></a>` : ''}
-<div class="project-head"><h3 class="co"><a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a></h3><span class="co-years">${esc(p.years)}</span></div>
+<div class="project-head"><h3 class="co">${p.url ? `<a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h3><span class="co-years">${esc(p.years)}</span></div>
 ${p.text.map((t) => `<p>${esc(t)}</p>`).join('')}
-<p class="project-links">${p.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>
+${(p.links || []).length ? `<p class="project-links">${p.links.map((l) => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>` : ''}
 </article>`).join('\n')}
 </div>
 </section>` : '';
