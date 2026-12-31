@@ -169,26 +169,26 @@
     {
       "name": "Slate",
       "years": "2026",
-      "url": "https://slate-daily-notes.vercel.app/",
+      "url": "https://slate.melkani.in/",
       "image": "images/slate.webp",
       "text": [
         "A free notes app for Mac that opens a fresh page every day. Add a timestamp, check off a task or link a thought to yesterday’s notes. Slate saves your notes as Markdown files you can open in any editor."
       ],
       "links": [
-        { "label": "Get Slate", "url": "https://slate-daily-notes.vercel.app/#get" }
+        { "label": "Get Slate", "url": "https://slate.melkani.in/#get" }
       ]
     },
     {
       "name": "Jocky",
       "years": "2026",
-      "url": "https://jocky-rho.vercel.app/",
+      "url": "https://jocky.melkani.in/",
       "image": "images/jocky.webp",
       "text": [
         "A free DJ mixer for Mac with two decks and live visuals. Pick the next track yourself or let Coplayer suggest one and show you where to bring it in."
       ],
       "links": [
-        { "label": "Watch a mix", "url": "https://jocky-rho.vercel.app/#mix" },
-        { "label": "Get Jocky", "url": "https://jocky-rho.vercel.app/#download" }
+        { "label": "Watch a mix", "url": "https://jocky.melkani.in/#mix" },
+        { "label": "Get Jocky", "url": "https://jocky.melkani.in/#download" }
       ]
     },
     {
