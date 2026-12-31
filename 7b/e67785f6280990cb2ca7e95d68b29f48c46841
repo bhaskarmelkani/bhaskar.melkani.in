@@ -1,0 +1,19 @@
+.gitignore
+  s_b0519d788be9ff::t_88545a47876ed8 5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7be67785f6280990cb2ca7e95d68b29f48c46841",
+  "prompts": {},
+  "sessions": {
+    "s_b0519d788be9ff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "576a5a35-9ea9-4e37-af36-a08dca8993e1",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Bhaskar Melkani <melkani.bhaskar@gmail.com>"
+    }
+  }
+}
