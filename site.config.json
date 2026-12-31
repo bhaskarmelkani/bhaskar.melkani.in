@@ -181,14 +181,14 @@
     {
       "name": "Jocky",
       "years": "2026",
-      "url": "https://bhaskarmelkani.github.io/jocky/",
+      "url": "https://jocky-rho.vercel.app/",
       "image": "images/jocky.webp",
       "text": [
         "A free DJ mixer for Mac with two decks and live visuals. Pick the next track yourself or let Coplayer suggest one and show you where to bring it in."
       ],
       "links": [
-        { "label": "Watch a mix", "url": "https://bhaskarmelkani.github.io/jocky/#mix" },
-        { "label": "Get Jocky", "url": "https://bhaskarmelkani.github.io/jocky/#download" }
+        { "label": "Watch a mix", "url": "https://jocky-rho.vercel.app/#mix" },
+        { "label": "Get Jocky", "url": "https://jocky-rho.vercel.app/#download" }
       ]
     },
     {
