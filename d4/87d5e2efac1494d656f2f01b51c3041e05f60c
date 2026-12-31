@@ -1,0 +1,19 @@
+site.config.json
+  s_b0519d788be9ff::t_c9beffd08ac636 172,178,184,190-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d487d5e2efac1494d656f2f01b51c3041e05f60c",
+  "prompts": {},
+  "sessions": {
+    "s_b0519d788be9ff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "576a5a35-9ea9-4e37-af36-a08dca8993e1",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Bhaskar Melkani <melkani.bhaskar@gmail.com>"
+    }
+  }
+}
