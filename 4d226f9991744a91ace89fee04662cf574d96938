@@ -1,0 +1,20 @@
+site.config.json
+  s_003ccdf0c0c200::t_f0053c9170e4a1 175
+  s_003ccdf0c0c200::t_e34b279f676bca 169-174,176-193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4d226f9991744a91ace89fee04662cf574d96938",
+  "prompts": {},
+  "sessions": {
+    "s_003ccdf0c0c200": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc70-3eba-7381-8afa-f714a4e0b29a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Bhaskar Melkani <melkani.bhaskar@gmail.com>"
+    }
+  }
+}
