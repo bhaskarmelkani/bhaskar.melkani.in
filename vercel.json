@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node --test && node build.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/posts/:slug", "destination": "/posts/:slug.html" }
+  ]
+}

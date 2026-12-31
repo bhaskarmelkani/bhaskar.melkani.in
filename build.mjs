@@ -11,6 +11,8 @@ const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, process.env.OUT || 'dist');
 // FONTS=google loads the fonts from Google Fonts instead of the self-hosted files in static/fonts.
 const googleFonts = process.env.FONTS === 'google';
+// Vercel sets VERCEL while it builds. Its Web Analytics script only exists on a site it hosts.
+const counted = Boolean(process.env.VERCEL);
 const cfg = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
 const site = cfg.site;
 
@@ -140,7 +142,8 @@ ${extra}</head>`;
 }
 
 const year = new Date().getFullYear();
-const footer = `<footer class="foot">${esc(site.model)} owner's manual. © ${year} ${esc(site.name)}. Sound is synthesized in your browser. No cookies, no tracking.</footer>`;
+const footer = `<footer class="foot">${esc(site.model)} owner's manual. © ${year} ${esc(site.name)}. Sound is synthesized in your browser. ${counted ? 'No cookies. Vercel counts visits anonymously.' : 'No cookies, no tracking.'}</footer>`;
+const analytics = counted ? '<script src="/_vercel/insights/script.js" defer></script>\n' : '';
 
 // ---------- Home ----------
 // Multi-role employers can tag the year each role began. The pads show year-end roles.
@@ -346,7 +349,7 @@ ${footer}
 </div>
 <script type="application/json" id="bm16-data">${json(data)}</script>
 <script src="${base}assets/bm16.js" defer></script>
-</body>
+${analytics}</body>
 </html>
 `;
 }
@@ -379,7 +382,7 @@ ${p.source ? `<p class="post-source">First published <a href="${esc(p.source)}" 
 ${footer}
 </div>
 <script>(function(){var b=document.getElementById('progress');function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?Math.min(100,window.scrollY/m*100):0)+'%'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>
-</body>
+${analytics}</body>
 </html>
 `;
 }
@@ -401,7 +404,7 @@ function notFoundHtml() {
 <div class="lcd"><div class="lcd-top"><span>Step --/16</span><span>404</span></div><div class="lcd-main">No signal</div><div class="lcd-sub">This page is not in the pattern.</div></div>
 <p><a href="/">Back to the ${esc(site.model)}</a></p>
 </main>
-</body>
+${analytics}</body>
 </html>
 `;
 }

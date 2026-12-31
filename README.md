@@ -93,9 +93,13 @@ An entry with `src` gets a player on the page. An entry with `url` becomes a lin
 5. At the DNS provider for `melkani.in`, add one record: type `CNAME`, name `bhaskar`, value `bhaskarmelkani.github.io`.
 6. When the certificate is ready, tick "Enforce HTTPS".
 
+### Vercel
+
+`vercel.json` has the build settings. The project `bhaskar-melkani-in` on the personal Vercel team builds every push to `main`. Only that build has the Vercel Web Analytics script and the footer line about it, because the script only exists on a site Vercel hosts.
+
 ### Any other static host
 
-Cloudflare Pages, Netlify and Vercel all work: build command `node build.mjs`, output directory `dist`. Or upload the contents of `dist/` to any web server.
+Cloudflare Pages and Netlify work too: build command `node build.mjs`, output directory `dist`. Or upload the contents of `dist/` to any web server.
 
 ## Regenerate the link preview image
 
